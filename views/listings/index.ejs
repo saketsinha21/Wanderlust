@@ -1,0 +1,39 @@
+<%- layout("/layouts/boilerplate") %>
+
+<div class="listings-container">
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+
+        <% for(let listing of allListings) { %>
+
+            <div class="col">
+                <a href="/listings/<%= listing._id %>" class="listing-link">
+
+                    <div class="card">
+                        <div class="image-container">
+
+                            <img
+                                src="<%= listing.image?.url || 'https://placehold.co/600x400' %>"
+                                class="card-img-top"
+                                alt="<%= listing.title %>"
+                            >
+
+                        </div>
+
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                <b><%= listing.title %></b>
+                            </h4>
+
+                            <p class="card-text">
+                                ₹<%= listing.price %> / night
+                            </p>
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+
+        <% } %>
+
+    </div>
+</div>
